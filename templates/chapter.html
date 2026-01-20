@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ chapter.title }}</title>
+    <style>
+        body {
+            background-color: #4a4a4a;
+            margin: 0;
+            font-family: "Georgia", serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .reader {
+            background-color: #fdf6e3;
+            max-width: 800px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            color: #333;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .navigation span {
+            display: inline-block;
+            width: 100px;
+        }
+
+        p {
+            line-height: 1.8em;
+            margin-bottom: 1em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reader">
+        <div class="navigation">
+            {% if prev_id %}
+            <a href="{{ url_for('chapter', chapter_id=prev_id) }}">&laquo; Prev</a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            {% if next_id %}
+            <a href="{{ url_for('chapter', chapter_id=next_id) }}">Next &raquo;</a>
+            {% else %}
+            <span></span>
+            {% endif %}
+        </div>
+
+        <h2>{{ chapter.title }}</h2>
+
+        {% for paragraph in chapter.content.split("Chapter end")[0].split('\n') %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+
+
+</body>
+<script>
+    document.addEventListener('keydown', function (event) {
+        // Ignore typing in inputs or textareas
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+
+        // Left arrow (Prev)
+        {% if prev_id %}
+        if (event.key === "ArrowLeft") {
+            window.location.href = "{{ url_for('chapter', chapter_id=prev_id) }}";
+        }
+        {% endif %}
+
+        // Right arrow (Next)
+        {% if next_id %}
+        if (event.key === "ArrowRight") {
+            window.location.href = "{{ url_for('chapter', chapter_id=next_id) }}";
+        }
+        {% endif %}
+    });
+</script>
+
+</html>

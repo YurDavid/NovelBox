@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ novel.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        a {
+            display: block;
+            padding: 8px;
+            margin: 3px 0;
+            background: #fff;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background: #eaeaea;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{{ novel.title }}</h1>
+    <h3>Chapters:</h3>
+    {% for chapter in chapters %}
+    <a href="{{ url_for('chapter', chapter_id=chapter.id) }}">{{ chapter.chapter_number }} - {{ chapter.title }}</a>
+    {% endfor %}
+</body>
+
+</html>
